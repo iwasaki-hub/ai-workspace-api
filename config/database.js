@@ -7,7 +7,7 @@ let clientPromise;
 export const isDatabaseConfigured = () => Boolean(uri);
 
 export async function getCollection(collectionName) {
-  if (!["connection_test", "todos"].includes(collectionName)) {
+  if (!["users", "todos"].includes(collectionName)) {
     throw new Error("Unsupported collection name");
   }
   if (!uri) {
@@ -32,7 +32,7 @@ export async function getCollection(collectionName) {
 }
 
 export async function getDemoCollection() {
-  return getCollection("connection_test");
+  return getCollection("users");
 }
 
 export async function getTodosCollection() {
